@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="点滴計算" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>点滴滴下計算</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131a2c;
+    --panel-2: #1b2440;
+    --accent: #4cc9f0;
+    --accent-2: #4361ee;
+    --ok: #4ade80;
+    --warn: #f59e0b;
+    --text: #e8edf7;
+    --muted: #8a93a8;
+    --border: #2a3556;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    overscroll-behavior: none;
+    user-select: none;
+  }
+  body {
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .app { max-width: 480px; margin: 0 auto; padding: 16px; }
+  h1 {
+    font-size: 18px; font-weight: 600;
+    margin: 8px 4px 16px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .row:last-child { margin-bottom: 0; }
+  .label {
+    flex: 0 0 72px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  input[type="number"] {
+    flex: 1;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: right;
+    min-width: 0;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .unit {
+    color: var(--muted);
+    font-size: 14px;
+    width: 24px;
+    text-align: left;
+  }
+  .seg {
+    display: flex; gap: 0;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .seg button {
+    flex: 1;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg button.on {
+    background: linear-gradient(180deg, var(--accent-2), #2845c4);
+    color: #fff;
+  }
+  .result {
+    text-align: center;
+    padding: 20px 8px 16px;
+  }
+  .rate {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .rate-unit {
+    color: var(--muted);
+    margin-left: 6px;
+    font-size: 16px;
+  }
+  .sub {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rhythm {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 14px;
+  }
+  .dot {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--panel-2);
+    border: 2px solid var(--border);
+    transition: transform 80ms ease-out, background 80ms;
+  }
+  .dot.flash {
+    background: var(--accent);
+    box-shadow: 0 0 28px var(--accent);
+    transform: scale(1.08);
+  }
+  .ctrls { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+  button.btn {
+    flex: 1;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  button.btn.primary {
+    background: linear-gradient(180deg, var(--accent-2), #2845c4);
+    border-color: transparent;
+    color: #fff;
+  }
+  button.btn.on {
+    background: linear-gradient(180deg, var(--ok), #2eaa5a);
+    border-color: transparent;
+    color: #062014;
+  }
+  button.btn.danger {
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    border-color: transparent;
+    color: #fff;
+  }
+  .timer {
+    display: flex; align-items: baseline; justify-content: center; gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .timer .clock {
+    font-size: 40px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .timer .clock.done { color: var(--warn); }
+  .small { font-size: 12px; color: var(--muted); }
+  .footer { text-align: center; color: var(--muted); font-size: 11px; margin: 24px 0 8px; }
+  .pulse-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(76, 201, 240, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 80ms;
+    z-index: -1;
+  }
+  .pulse-bg.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="pulse-bg" id="pulseBg"></div>
+<div class="app">
+  <h1>点滴滴下計算</h1>
+
+  <div class="card">
+    <div class="row">
+      <span class="label">総量</span>
+      <input id="volume" type="number" inputmode="decimal" placeholder="500" />
+      <span class="unit">mL</span>
+    </div>
+    <div class="row">
+      <span class="label">時間</span>
+      <input id="hours" type="number" inputmode="numeric" placeholder="0" min="0" />
+      <span class="unit">h</span>
+      <input id="minutes" type="number" inputmode="numeric" placeholder="0" min="0" max="59" />
+      <span class="unit">m</span>
+    </div>
+    <div class="row">
+      <span class="label">セット</span>
+      <div class="seg" id="factor">
+        <button data-v="20" class="on">成人 20滴/mL</button>
+        <button data-v="60">小児 60滴/mL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card result">
+    <div>
+      <span class="rate" id="rate">—</span><span class="rate-unit">滴/分</span>
+    </div>
+    <div class="sub">10秒で <span id="rateTen">—</span> 滴 / 1滴あたり <span id="intervalSec">—</span> 秒</div>
+  </div>
+
+  <div class="card">
+    <div class="rhythm">
+      <div class="dot" id="dot"></div>
+      <div class="ctrls">
+        <button class="btn primary" id="rhythmBtn">▶ リズム</button>
+        <button class="btn" id="vibrateBtn">📳 バイブ</button>
+      </div>
+    </div>
+    <div class="small" style="text-align:center">滴下リズムに合わせて点滅します</div>
+  </div>
+
+  <div class="card">
+    <div class="timer">
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+    <div class="ctrls">
+      <button class="btn primary" id="timerBtn">▶ タイマー開始</button>
+      <button class="btn" id="resetBtn">リセット</button>
+    </div>
+    <div class="small" style="text-align:center; margin-top:10px">入力した時間でカウントダウン。終了時にバイブ通知</div>
+  </div>
+
+  <div class="footer">点滴滴下計算 · 計算は補助です。最終確認は指示書で</div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const volumeEl = $('volume');
+  const hoursEl  = $('hours');
+  const minutesEl= $('minutes');
+  const factorBox= $('factor');
+  const rateEl   = $('rate');
+  const rateTenEl= $('rateTen');
+  const intervalSecEl = $('intervalSec');
+  const dot      = $('dot');
+  const rhythmBtn= $('rhythmBtn');
+  const vibrateBtn=$('vibrateBtn');
+  const clockEl  = $('clock');
+  const timerBtn = $('timerBtn');
+  const resetBtn = $('resetBtn');
+  const pulseBg  = $('pulseBg');
+
+  const STORE_KEY = 'dripcalc.v1';
+  let factor = 20;
+  let dropsPerMin = 0;
+  let intervalMs = 0;
+
+  let rhythmTimer = null;
+  let vibrate = false;
+
+  let timerEndAt = null;
+  let timerTotalMs = 0;
+  let timerTick = null;
+
+  // --- persistence ---
+  const save = () => {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        v: volumeEl.value, h: hoursEl.value, m: minutesEl.value,
+        f: factor, vib: vibrate
+      }));
+    } catch (e) {}
+  };
+  const load = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (s.v) volumeEl.value = s.v;
+      if (s.h) hoursEl.value = s.h;
+      if (s.m) minutesEl.value = s.m;
+      if (s.f) {
+        factor = +s.f;
+        [...factorBox.children].forEach(b => b.classList.toggle('on', +b.dataset.v === factor));
+      }
+      if (s.vib) {
+        vibrate = true;
+        vibrateBtn.classList.add('on');
+      }
+    } catch (e) {}
+  };
+
+  // --- calc ---
+  const recalc = () => {
+    const v = parseFloat(volumeEl.value);
+    const h = parseInt(hoursEl.value) || 0;
+    const m = parseInt(minutesEl.value) || 0;
+    const totalMin = h * 60 + m;
+    if (!v || v <= 0 || totalMin <= 0) {
+      dropsPerMin = 0; intervalMs = 0;
+      rateEl.textContent = '—';
+      rateTenEl.textContent = '—';
+      intervalSecEl.textContent = '—';
+      return;
+    }
+    dropsPerMin = (v * factor) / totalMin;
+    intervalMs = 60000 / dropsPerMin;
+    rateEl.textContent = dropsPerMin.toFixed(1);
+    rateTenEl.textContent = (dropsPerMin / 6).toFixed(1);
+    intervalSecEl.textContent = (60 / dropsPerMin).toFixed(2);
+    if (rhythmTimer) restartRhythm();
+  };
+
+  [volumeEl, hoursEl, minutesEl].forEach(el => {
+    el.addEventListener('input', () => { recalc(); save(); });
+  });
+
+  factorBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    factor = +b.dataset.v;
+    [...factorBox.children].forEach(x => x.classList.toggle('on', x === b));
+    recalc(); save();
+  });
+
+  // --- rhythm ---
+  const tick = () => {
+    dot.classList.add('flash');
+    pulseBg.classList.add('on');
+    setTimeout(() => {
+      dot.classList.remove('flash');
+      pulseBg.classList.remove('on');
+    }, Math.min(120, intervalMs * 0.45));
+    if (vibrate && navigator.vibrate) navigator.vibrate(25);
+  };
+  const startRhythm = () => {
+    if (!intervalMs) return;
+    stopRhythm();
+    tick();
+    rhythmTimer = setInterval(tick, intervalMs);
+    rhythmBtn.textContent = '■ 停止';
+    rhythmBtn.classList.remove('primary');
+    rhythmBtn.classList.add('danger');
+  };
+  const stopRhythm = () => {
+    if (rhythmTimer) clearInterval(rhythmTimer);
+    rhythmTimer = null;
+    rhythmBtn.textContent = '▶ リズム';
+    rhythmBtn.classList.remove('danger');
+    rhythmBtn.classList.add('primary');
+  };
+  const restartRhythm = () => { startRhythm(); };
+
+  rhythmBtn.addEventListener('click', () => {
+    if (rhythmTimer) stopRhythm(); else startRhythm();
+  });
+  vibrateBtn.addEventListener('click', () => {
+    vibrate = !vibrate;
+    vibrateBtn.classList.toggle('on', vibrate);
+    if (vibrate && navigator.vibrate) navigator.vibrate(40);
+    save();
+  });
+
+  // --- timer ---
+  const fmt = (ms) => {
+    if (ms < 0) ms = 0;
+    const s = Math.floor(ms / 1000);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  };
+  const updateClock = () => {
+    if (!timerEndAt) {
+      clockEl.textContent = fmt(timerTotalMs);
+      return;
+    }
+    const remaining = timerEndAt - Date.now();
+    if (remaining <= 0) {
+      clockEl.textContent = '00:00:00';
+      clockEl.classList.add('done');
+      stopTimer();
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 600]);
+      return;
+    }
+    clockEl.textContent = fmt(remaining);
+  };
+  const startTimer = () => {
+    const h = parseInt(hoursEl.value) || 0;
+    const m = parseInt(minutesEl.value) || 0;
+    const totalMs = (h * 60 + m) * 60000;
+    if (totalMs <= 0) return;
+    timerTotalMs = totalMs;
+    timerEndAt = Date.now() + totalMs;
+    clockEl.classList.remove('done');
+    timerBtn.textContent = '一時停止';
+    timerBtn.classList.remove('primary');
+    timerBtn.classList.add('on');
+    updateClock();
+    timerTick = setInterval(updateClock, 250);
+  };
+  const pauseTimer = () => {
+    if (!timerEndAt) return;
+    timerTotalMs = Math.max(0, timerEndAt - Date.now());
+    timerEndAt = null;
+    clearInterval(timerTick); timerTick = null;
+    timerBtn.textContent = '▶ 再開';
+    timerBtn.classList.remove('on');
+    timerBtn.classList.add('primary');
+  };
+  const stopTimer = () => {
+    if (timerTick) clearInterval(timerTick);
+    timerTick = null;
+    timerEndAt = null;
+    timerBtn.textContent = '▶ タイマー開始';
+    timerBtn.classList.remove('on');
+    timerBtn.classList.add('primary');
+  };
+  const resetTimer = () => {
+    stopTimer();
+    timerTotalMs = 0;
+    clockEl.textContent = '--:--:--';
+    clockEl.classList.remove('done');
+  };
+  timerBtn.addEventListener('click', () => {
+    if (timerTick) {
+      pauseTimer();
+    } else if (timerTotalMs > 0 && !timerEndAt) {
+      // resume
+      timerEndAt = Date.now() + timerTotalMs;
+      timerBtn.textContent = '一時停止';
+      timerBtn.classList.remove('primary');
+      timerBtn.classList.add('on');
+      updateClock();
+      timerTick = setInterval(updateClock, 250);
+    } else {
+      startTimer();
+    }
+  });
+  resetBtn.addEventListener('click', resetTimer);
+
+  // wake lock to keep screen on while rhythm/timer active (best effort)
+  let wakeLock = null;
+  const syncWake = async () => {
+    try {
+      const shouldHold = !!(rhythmTimer || timerTick);
+      if (shouldHold && !wakeLock && 'wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!shouldHold && wakeLock) {
+        await wakeLock.release(); wakeLock = null;
+      }
+    } catch (e) {}
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncWake();
+  });
+  rhythmBtn.addEventListener('click', syncWake);
+  timerBtn.addEventListener('click', syncWake);
+  resetBtn.addEventListener('click', syncWake);
+
+  // init
+  load();
+  recalc();
+
+  // SW
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
