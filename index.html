@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-<meta name="theme-color" content="#0b1220" />
+<meta name="theme-color" content="#1a1228" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="点滴計算" />
@@ -13,22 +13,30 @@
 <title>点滴滴下計算</title>
 <style>
   :root {
-    --bg: #0b1220;
-    --panel: #131a2c;
-    --panel-2: #1b2440;
-    --accent: #4cc9f0;
-    --accent-2: #4361ee;
-    --ok: #4ade80;
-    --warn: #f59e0b;
-    --text: #e8edf7;
-    --muted: #8a93a8;
-    --border: #2a3556;
+    --bg: #1a1228;
+    --bg-2: #251838;
+    --panel: #2a2040;
+    --panel-2: #342952;
+    --primary: #ff7eb6;
+    --primary-2: #ff5d96;
+    --accent: #b59ff5;
+    --mint: #7ee8c4;
+    --warn: #ffb74d;
+    --text: #f5e9f7;
+    --muted: #b09cc4;
+    --border: rgba(255, 126, 182, 0.18);
+    --shadow: 0 8px 24px rgba(255, 126, 182, 0.08);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 126, 182, 0.18), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(181, 159, 245, 0.18), transparent 50%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
     overscroll-behavior: none;
     user-select: none;
   }
@@ -38,33 +46,41 @@
   }
   .app { max-width: 480px; margin: 0 auto; padding: 16px; }
   h1 {
-    font-size: 18px; font-weight: 600;
-    margin: 8px 4px 16px;
-    letter-spacing: 0.05em;
-    color: var(--muted);
+    font-size: 20px; font-weight: 700;
+    margin: 12px 4px 18px;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex; align-items: center; gap: 8px;
   }
+  h1 .heart { font-size: 16px; }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
+    border-radius: 22px;
+    padding: 18px;
     margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
-  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .row:last-child { margin-bottom: 0; }
   .label {
-    flex: 0 0 72px;
+    flex: 0 0 60px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 500;
   }
   input[type="number"] {
     flex: 1;
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 14px;
     padding: 12px 14px;
     font-size: 18px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     -webkit-appearance: none;
     appearance: none;
@@ -73,147 +89,292 @@
   }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type="number"]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  input[type="number"]:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+  select.select {
+    flex: 1;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 36px 12px 14px;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: right;
+    text-align-last: right;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23ff7eb6' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 0;
+    cursor: pointer;
+  }
+  select.select:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+  select.select option { background: var(--panel); color: var(--text); }
   .unit {
     color: var(--muted);
-    font-size: 14px;
-    width: 24px;
+    font-size: 13px;
+    width: 18px;
     text-align: left;
   }
+  .chips {
+    display: flex;
+    gap: 5px;
+    margin: -4px 0 14px 0;
+  }
+  .chips button {
+    flex: 1;
+    min-width: 0;
+    background: var(--panel-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: all 120ms ease;
+  }
+  .chips button.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 2px 10px rgba(255, 126, 182, 0.45);
+    transform: translateY(-1px);
+  }
+  .chips button:active { transform: scale(0.94); }
   .seg {
     display: flex; gap: 0;
     background: var(--panel-2);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
     flex: 1;
   }
   .seg button {
     flex: 1;
     background: transparent;
-    color: var(--text);
+    color: var(--muted);
     border: none;
     padding: 12px 0;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 120ms;
   }
   .seg button.on {
-    background: linear-gradient(180deg, var(--accent-2), #2845c4);
+    background: linear-gradient(135deg, var(--accent), #9d80f0);
     color: #fff;
+    box-shadow: inset 0 -2px 8px rgba(0,0,0,0.1);
   }
   .result {
     text-align: center;
-    padding: 20px 8px 16px;
+    padding: 22px 8px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 126, 182, 0.1), transparent 70%);
+    pointer-events: none;
   }
   .rate {
-    font-size: 64px;
-    font-weight: 700;
+    font-size: 68px;
+    font-weight: 800;
     line-height: 1;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
   }
   .rate-unit {
     color: var(--muted);
     margin-left: 6px;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 600;
   }
   .sub {
-    margin-top: 6px;
+    margin-top: 10px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
   }
+  .sub b { color: var(--text); font-weight: 600; }
   .rhythm {
-    display: flex; align-items: center; gap: 16px;
-    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .dot-wrap {
+    position: relative;
+    width: 72px; height: 72px;
+    flex: 0 0 72px;
   }
   .dot {
-    width: 64px; height: 64px;
+    position: absolute; inset: 0;
     border-radius: 50%;
-    background: var(--panel-2);
+    background: linear-gradient(135deg, var(--panel-2), #3a2e58);
     border: 2px solid var(--border);
-    transition: transform 80ms ease-out, background 80ms;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 80ms ease-out, background 80ms, box-shadow 80ms, border-color 80ms;
   }
   .dot.flash {
-    background: var(--accent);
-    box-shadow: 0 0 28px var(--accent);
-    transform: scale(1.08);
+    background: radial-gradient(circle at 30% 30%, #ffb6d5, var(--primary) 60%, var(--primary-2));
+    border-color: transparent;
+    box-shadow: 0 0 30px var(--primary), 0 0 60px rgba(255, 126, 182, 0.5);
+    transform: scale(1.1);
   }
+  .dot::after {
+    content: '';
+    position: absolute;
+    top: 18%; left: 28%;
+    width: 24%; height: 24%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    filter: blur(2px);
+    opacity: 0;
+    transition: opacity 80ms;
+  }
+  .dot.flash::after { opacity: 1; }
   .ctrls { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
   button.btn {
     flex: 1;
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 14px;
+    padding: 14px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    min-height: 44px;
+    min-height: 48px;
+    transition: all 120ms ease;
   }
+  button.btn:active { transform: scale(0.97); }
   button.btn.primary {
-    background: linear-gradient(180deg, var(--accent-2), #2845c4);
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
     border-color: transparent;
     color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 126, 182, 0.4);
   }
   button.btn.on {
-    background: linear-gradient(180deg, var(--ok), #2eaa5a);
+    background: linear-gradient(135deg, var(--mint), #5dd9af);
     border-color: transparent;
-    color: #062014;
+    color: #143a2c;
+    box-shadow: 0 4px 14px rgba(126, 232, 196, 0.4);
   }
   button.btn.danger {
-    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    background: linear-gradient(135deg, #ff8aa6, #ff5577);
     border-color: transparent;
     color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 85, 119, 0.4);
   }
   .timer {
     display: flex; align-items: baseline; justify-content: center; gap: 8px;
-    margin: 8px 0 14px;
+    margin: 10px 0 16px;
   }
   .timer .clock {
-    font-size: 40px;
-    font-weight: 600;
+    font-size: 44px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .timer .clock.done { color: var(--warn); }
-  .small { font-size: 12px; color: var(--muted); }
-  .footer { text-align: center; color: var(--muted); font-size: 11px; margin: 24px 0 8px; }
+  .timer .clock.done {
+    background: linear-gradient(135deg, var(--warn), #ff8a4d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+  }
+  .hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; }
+  .footer { text-align: center; color: var(--muted); font-size: 11px; margin: 22px 0 8px; }
+  .footer .heart { color: var(--primary); }
   .pulse-bg {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(76, 201, 240, 0.12), transparent 60%);
+    background: radial-gradient(ellipse at center, rgba(255, 126, 182, 0.14), transparent 60%);
     opacity: 0;
     transition: opacity 80ms;
     z-index: -1;
   }
   .pulse-bg.on { opacity: 1; }
+
+  /* compact mode: cover display (Z Flip 6 cover 720x748) / small phones / landscape */
+  @media (max-height: 820px) {
+    .app { padding: 8px 12px; max-width: 560px; }
+    h1 { font-size: 15px; margin: 2px 4px 6px; }
+    h1 .heart { font-size: 12px; }
+    .card { padding: 10px 12px; border-radius: 16px; margin-bottom: 7px; }
+    .row { gap: 8px; margin-bottom: 7px; }
+    .label { flex: 0 0 50px; font-size: 12px; }
+    .unit { font-size: 12px; width: 16px; }
+    input[type="number"] { padding: 7px 12px; font-size: 15px; border-radius: 11px; }
+    select.select {
+      padding: 7px 28px 7px 12px;
+      font-size: 15px;
+      border-radius: 11px;
+      background-position: right 10px center;
+    }
+    .chips { gap: 4px; margin: -4px 0 7px 0; }
+    .chips button { padding: 7px 0; font-size: 12px; border-radius: 10px; }
+    .seg { border-radius: 11px; }
+    .seg button { padding: 8px 0; font-size: 12px; }
+    .result { padding: 10px 8px 8px; }
+    .rate { font-size: 44px; }
+    .rate-unit { font-size: 12px; }
+    .sub { font-size: 10px; margin-top: 4px; }
+    .rhythm { gap: 10px; }
+    .dot-wrap { width: 50px; height: 50px; flex: 0 0 50px; }
+    button.btn { padding: 10px; font-size: 13px; min-height: 40px; border-radius: 12px; }
+    .timer { margin: 4px 0 8px; }
+    .timer .clock { font-size: 30px; }
+    .ctrls { gap: 8px; }
+    .hint { font-size: 10px; margin-top: 5px; }
+    .footer { font-size: 10px; margin: 8px 0 2px; }
+  }
 </style>
 </head>
 <body>
 <div class="pulse-bg" id="pulseBg"></div>
 <div class="app">
-  <h1>点滴滴下計算</h1>
+  <h1>💧 点滴滴下計算 <span class="heart">♡</span></h1>
 
   <div class="card">
     <div class="row">
       <span class="label">総量</span>
-      <input id="volume" type="number" inputmode="decimal" placeholder="500" />
+      <input id="volume" type="number" inputmode="decimal" placeholder="その他" />
       <span class="unit">mL</span>
     </div>
+    <div class="chips" id="volumeChips">
+      <button data-v="50">50</button>
+      <button data-v="100">100</button>
+      <button data-v="500">500</button>
+      <button data-v="1000">1000</button>
+      <button data-v="1500">1500</button>
+    </div>
+
     <div class="row">
       <span class="label">時間</span>
-      <input id="hours" type="number" inputmode="numeric" placeholder="0" min="0" />
+      <select id="hours" class="select"></select>
       <span class="unit">h</span>
-      <input id="minutes" type="number" inputmode="numeric" placeholder="0" min="0" max="59" />
+      <select id="minutes" class="select"></select>
       <span class="unit">m</span>
     </div>
+
     <div class="row">
       <span class="label">セット</span>
       <div class="seg" id="factor">
@@ -227,18 +388,17 @@
     <div>
       <span class="rate" id="rate">—</span><span class="rate-unit">滴/分</span>
     </div>
-    <div class="sub">10秒で <span id="rateTen">—</span> 滴 / 1滴あたり <span id="intervalSec">—</span> 秒</div>
+    <div class="sub">10秒で <b id="rateTen">—</b> 滴 ・ 1滴あたり <b id="intervalSec">—</b> 秒</div>
   </div>
 
   <div class="card">
     <div class="rhythm">
-      <div class="dot" id="dot"></div>
-      <div class="ctrls">
-        <button class="btn primary" id="rhythmBtn">▶ リズム</button>
-        <button class="btn" id="vibrateBtn">📳 バイブ</button>
+      <div class="dot-wrap">
+        <div class="dot" id="dot"></div>
       </div>
+      <button class="btn primary" id="rhythmBtn" style="flex:1">▶ リズム + バイブ</button>
     </div>
-    <div class="small" style="text-align:center">滴下リズムに合わせて点滅します</div>
+    <div class="hint">滴下の間隔で点滅・振動します</div>
   </div>
 
   <div class="card">
@@ -249,16 +409,17 @@
       <button class="btn primary" id="timerBtn">▶ タイマー開始</button>
       <button class="btn" id="resetBtn">リセット</button>
     </div>
-    <div class="small" style="text-align:center; margin-top:10px">入力した時間でカウントダウン。終了時にバイブ通知</div>
+    <div class="hint">入力した時間でカウントダウン・終了時に振動</div>
   </div>
 
-  <div class="footer">点滴滴下計算 · 計算は補助です。最終確認は指示書で</div>
+  <div class="footer">点滴滴下計算 · 計算は補助 <span class="heart">♡</span> 最終確認は指示書で</div>
 </div>
 
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const volumeEl = $('volume');
+  const volumeChips = $('volumeChips');
   const hoursEl  = $('hours');
   const minutesEl= $('minutes');
   const factorBox= $('factor');
@@ -267,48 +428,53 @@
   const intervalSecEl = $('intervalSec');
   const dot      = $('dot');
   const rhythmBtn= $('rhythmBtn');
-  const vibrateBtn=$('vibrateBtn');
   const clockEl  = $('clock');
   const timerBtn = $('timerBtn');
   const resetBtn = $('resetBtn');
   const pulseBg  = $('pulseBg');
 
-  const STORE_KEY = 'dripcalc.v1';
+  const STORE_KEY = 'dripcalc.v2';
   let factor = 20;
   let dropsPerMin = 0;
   let intervalMs = 0;
 
   let rhythmTimer = null;
-  let vibrate = false;
 
   let timerEndAt = null;
   let timerTotalMs = 0;
   let timerTick = null;
 
+  // populate dropdowns
+  const fillSelect = (el, values) => {
+    el.innerHTML = values.map(v => `<option value="${v}">${v}</option>`).join('');
+  };
+  fillSelect(hoursEl, Array.from({length: 25}, (_, i) => i)); // 0..24
+  fillSelect(minutesEl, [0, 5, 10, 15, 20, 30, 45]);
+
   // --- persistence ---
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        v: volumeEl.value, h: hoursEl.value, m: minutesEl.value,
-        f: factor, vib: vibrate
+        v: volumeEl.value, h: hoursEl.value, m: minutesEl.value, f: factor
       }));
     } catch (e) {}
   };
   const load = () => {
     try {
       const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-      if (s.v) volumeEl.value = s.v;
-      if (s.h) hoursEl.value = s.h;
-      if (s.m) minutesEl.value = s.m;
+      if (s.v != null) volumeEl.value = s.v;
+      if (s.h != null) hoursEl.value = String(s.h);
+      if (s.m != null) minutesEl.value = String(s.m);
       if (s.f) {
         factor = +s.f;
         [...factorBox.children].forEach(b => b.classList.toggle('on', +b.dataset.v === factor));
       }
-      if (s.vib) {
-        vibrate = true;
-        vibrateBtn.classList.add('on');
-      }
     } catch (e) {}
+  };
+
+  const updateChips = () => {
+    const v = volumeEl.value;
+    [...volumeChips.children].forEach(b => b.classList.toggle('active', b.dataset.v === v));
   };
 
   // --- calc ---
@@ -329,11 +495,18 @@
     rateEl.textContent = dropsPerMin.toFixed(1);
     rateTenEl.textContent = (dropsPerMin / 6).toFixed(1);
     intervalSecEl.textContent = (60 / dropsPerMin).toFixed(2);
-    if (rhythmTimer) restartRhythm();
+    if (rhythmTimer) startRhythm(); // restart with new interval
   };
 
-  [volumeEl, hoursEl, minutesEl].forEach(el => {
-    el.addEventListener('input', () => { recalc(); save(); });
+  volumeEl.addEventListener('input', () => { recalc(); save(); updateChips(); });
+  hoursEl.addEventListener('change', () => { recalc(); save(); });
+  minutesEl.addEventListener('change', () => { recalc(); save(); });
+
+  volumeChips.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    volumeEl.value = b.dataset.v;
+    recalc(); save(); updateChips();
   });
 
   factorBox.addEventListener('click', (e) => {
@@ -344,19 +517,20 @@
     recalc(); save();
   });
 
-  // --- rhythm ---
+  // --- rhythm + vibrate (combined) ---
   const tick = () => {
     dot.classList.add('flash');
     pulseBg.classList.add('on');
+    const flashMs = Math.min(140, intervalMs * 0.45);
     setTimeout(() => {
       dot.classList.remove('flash');
       pulseBg.classList.remove('on');
-    }, Math.min(120, intervalMs * 0.45));
-    if (vibrate && navigator.vibrate) navigator.vibrate(25);
+    }, flashMs);
+    if (navigator.vibrate) navigator.vibrate(28);
   };
   const startRhythm = () => {
     if (!intervalMs) return;
-    stopRhythm();
+    if (rhythmTimer) clearInterval(rhythmTimer);
     tick();
     rhythmTimer = setInterval(tick, intervalMs);
     rhythmBtn.textContent = '■ 停止';
@@ -366,20 +540,12 @@
   const stopRhythm = () => {
     if (rhythmTimer) clearInterval(rhythmTimer);
     rhythmTimer = null;
-    rhythmBtn.textContent = '▶ リズム';
+    rhythmBtn.textContent = '▶ リズム + バイブ';
     rhythmBtn.classList.remove('danger');
     rhythmBtn.classList.add('primary');
   };
-  const restartRhythm = () => { startRhythm(); };
-
   rhythmBtn.addEventListener('click', () => {
     if (rhythmTimer) stopRhythm(); else startRhythm();
-  });
-  vibrateBtn.addEventListener('click', () => {
-    vibrate = !vibrate;
-    vibrateBtn.classList.toggle('on', vibrate);
-    if (vibrate && navigator.vibrate) navigator.vibrate(40);
-    save();
   });
 
   // --- timer ---
@@ -447,7 +613,6 @@
     if (timerTick) {
       pauseTimer();
     } else if (timerTotalMs > 0 && !timerEndAt) {
-      // resume
       timerEndAt = Date.now() + timerTotalMs;
       timerBtn.textContent = '一時停止';
       timerBtn.classList.remove('primary');
@@ -460,7 +625,7 @@
   });
   resetBtn.addEventListener('click', resetTimer);
 
-  // wake lock to keep screen on while rhythm/timer active (best effort)
+  // wake lock
   let wakeLock = null;
   const syncWake = async () => {
     try {
@@ -482,6 +647,7 @@
 
   // init
   load();
+  updateChips();
   recalc();
 
   // SW
