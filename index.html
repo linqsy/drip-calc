@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-<meta name="theme-color" content="#1a1228" />
+<meta name="theme-color" content="#f4f6f8" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="点滴計算" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -13,30 +13,24 @@
 <title>点滴滴下計算</title>
 <style>
   :root {
-    --bg: #1a1228;
-    --bg-2: #251838;
-    --panel: #2a2040;
-    --panel-2: #342952;
-    --primary: #ff7eb6;
-    --primary-2: #ff5d96;
-    --accent: #b59ff5;
-    --mint: #7ee8c4;
-    --warn: #ffb74d;
-    --text: #f5e9f7;
-    --muted: #b09cc4;
-    --border: rgba(255, 126, 182, 0.18);
-    --shadow: 0 8px 24px rgba(255, 126, 182, 0.08);
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --panel-2: #eef1f4;
+    --accent: #10b981;
+    --accent-d: #059669;
+    --accent-soft: #d1fae5;
+    --warn: #d97706;
+    --text: #1f2933;
+    --muted: #8794a1;
+    --border: #e2e7ec;
+    --shadow: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.04);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg);
-    background-image:
-      radial-gradient(ellipse at 20% 0%, rgba(255, 126, 182, 0.18), transparent 50%),
-      radial-gradient(ellipse at 80% 100%, rgba(181, 159, 245, 0.18), transparent 50%);
-    background-attachment: fixed;
     color: var(--text);
-    font-family: -apple-system, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    font-family: -apple-system, "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
     overscroll-behavior: none;
     user-select: none;
   }
@@ -46,28 +40,23 @@
   }
   .app { max-width: 480px; margin: 0 auto; padding: 16px; }
   h1 {
-    font-size: 20px; font-weight: 700;
-    margin: 12px 4px 18px;
-    letter-spacing: 0.04em;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 700;
+    margin: 10px 4px 16px;
+    letter-spacing: 0.02em;
+    color: var(--text);
   }
-  h1 .heart { font-size: 16px; }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 18px;
-    margin-bottom: 14px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
   .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .row:last-child { margin-bottom: 0; }
   .label {
-    flex: 0 0 60px;
+    flex: 0 0 56px;
     color: var(--muted);
     font-size: 13px;
     font-weight: 500;
@@ -77,7 +66,7 @@
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 12px 14px;
     font-size: 18px;
     font-weight: 600;
@@ -89,14 +78,14 @@
   }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type="number"]:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+  input[type="number"]:focus { outline: none; border-color: var(--accent); background: #fff; }
   select.select {
     flex: 1;
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 36px 12px 14px;
+    border-radius: 10px;
+    padding: 12px 34px 12px 14px;
     font-size: 18px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -104,24 +93,23 @@
     appearance: none;
     text-align: right;
     text-align-last: right;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23ff7eb6' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2310b981' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
     background-repeat: no-repeat;
     background-position: right 12px center;
     min-width: 0;
     cursor: pointer;
   }
-  select.select:focus { outline: 2px solid var(--primary); outline-offset: 0; }
-  select.select option { background: var(--panel); color: var(--text); }
+  select.select:focus { outline: none; border-color: var(--accent); background-color: #fff; }
   .unit {
     color: var(--muted);
     font-size: 13px;
-    width: 18px;
+    width: 16px;
     text-align: left;
   }
   .chips {
     display: flex;
-    gap: 5px;
-    margin: -4px 0 14px 0;
+    gap: 6px;
+    margin: -2px 0 12px 0;
   }
   .chips button {
     flex: 1;
@@ -129,27 +117,25 @@
     background: var(--panel-2);
     color: var(--muted);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 9px;
     padding: 9px 0;
     font-size: 13px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
-    transition: all 120ms ease;
+    transition: background 100ms, color 100ms, border-color 100ms;
   }
   .chips button.active {
-    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    background: var(--accent);
     color: #fff;
-    border-color: transparent;
-    box-shadow: 0 2px 10px rgba(255, 126, 182, 0.45);
-    transform: translateY(-1px);
+    border-color: var(--accent);
   }
-  .chips button:active { transform: scale(0.94); }
+  .chips button:active { background: var(--border); }
   .seg {
-    display: flex; gap: 0;
+    display: flex;
     background: var(--panel-2);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
     flex: 1;
   }
@@ -162,35 +148,22 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 120ms;
+    transition: background 100ms, color 100ms;
   }
   .seg button.on {
-    background: linear-gradient(135deg, var(--accent), #9d80f0);
+    background: var(--accent);
     color: #fff;
-    box-shadow: inset 0 -2px 8px rgba(0,0,0,0.1);
   }
   .result {
     text-align: center;
-    padding: 22px 8px 16px;
-    position: relative;
-    overflow: hidden;
-  }
-  .result::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, rgba(255, 126, 182, 0.1), transparent 70%);
-    pointer-events: none;
+    padding: 20px 8px 16px;
   }
   .rate {
-    font-size: 68px;
-    font-weight: 800;
+    font-size: 64px;
+    font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent);
     letter-spacing: -0.02em;
   }
   .rate-unit {
@@ -204,142 +177,102 @@
     color: var(--muted);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
   }
   .sub b { color: var(--text); font-weight: 600; }
   .rhythm {
     display: flex; align-items: center; gap: 14px;
   }
   .dot-wrap {
-    position: relative;
-    width: 72px; height: 72px;
-    flex: 0 0 72px;
+    width: 64px; height: 64px;
+    flex: 0 0 64px;
   }
   .dot {
-    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--panel-2), #3a2e58);
+    background: var(--panel-2);
     border: 2px solid var(--border);
-    box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
-    transition: transform 80ms ease-out, background 80ms, box-shadow 80ms, border-color 80ms;
+    transition: background 80ms ease-out, border-color 80ms, transform 80ms;
   }
   .dot.flash {
-    background: radial-gradient(circle at 30% 30%, #ffb6d5, var(--primary) 60%, var(--primary-2));
-    border-color: transparent;
-    box-shadow: 0 0 30px var(--primary), 0 0 60px rgba(255, 126, 182, 0.5);
-    transform: scale(1.1);
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.06);
   }
-  .dot::after {
-    content: '';
-    position: absolute;
-    top: 18%; left: 28%;
-    width: 24%; height: 24%;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
-    filter: blur(2px);
-    opacity: 0;
-    transition: opacity 80ms;
-  }
-  .dot.flash::after { opacity: 1; }
-  .ctrls { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+  .ctrls { display: flex; gap: 10px; flex: 1; }
   button.btn {
     flex: 1;
     background: var(--panel-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 14px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     min-height: 48px;
-    transition: all 120ms ease;
+    transition: background 100ms, color 100ms, border-color 100ms;
   }
-  button.btn:active { transform: scale(0.97); }
+  button.btn:active { background: var(--border); }
   button.btn.primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-2));
-    border-color: transparent;
+    background: var(--accent);
+    border-color: var(--accent);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(255, 126, 182, 0.4);
   }
+  button.btn.primary:active { background: var(--accent-d); }
+  /* running / toggle state: outline accent */
+  button.btn.danger,
   button.btn.on {
-    background: linear-gradient(135deg, var(--mint), #5dd9af);
-    border-color: transparent;
-    color: #143a2c;
-    box-shadow: 0 4px 14px rgba(126, 232, 196, 0.4);
+    background: #fff;
+    border: 1.5px solid var(--accent);
+    color: var(--accent-d);
   }
-  button.btn.danger {
-    background: linear-gradient(135deg, #ff8aa6, #ff5577);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(255, 85, 119, 0.4);
-  }
+  button.btn.danger:active,
+  button.btn.on:active { background: var(--accent-soft); }
   .timer {
-    display: flex; align-items: baseline; justify-content: center; gap: 8px;
-    margin: 10px 0 16px;
+    display: flex; align-items: baseline; justify-content: center;
+    margin: 8px 0 14px;
   }
   .timer .clock {
-    font-size: 44px;
+    font-size: 42px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
   }
   .timer .clock.done {
-    background: linear-gradient(135deg, var(--warn), #ff8a4d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: pulse 0.6s ease-in-out infinite alternate;
+    color: var(--warn);
+    animation: blink 0.7s step-start infinite;
   }
-  @keyframes pulse {
-    from { opacity: 1; }
-    to { opacity: 0.5; }
-  }
+  @keyframes blink { 50% { opacity: 0.35; } }
   .hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; }
-  .footer { text-align: center; color: var(--muted); font-size: 11px; margin: 22px 0 8px; }
-  .footer .heart { color: var(--primary); }
-  .pulse-bg {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(255, 126, 182, 0.14), transparent 60%);
-    opacity: 0;
-    transition: opacity 80ms;
-    z-index: -1;
-  }
-  .pulse-bg.on { opacity: 1; }
+  .footer { text-align: center; color: var(--muted); font-size: 11px; margin: 20px 0 8px; }
 
   /* compact mode: cover display (Z Flip 6 cover 720x748) / small phones / landscape */
   @media (max-height: 820px) {
     .app { padding: 8px 12px; max-width: 560px; }
-    h1 { font-size: 15px; margin: 2px 4px 6px; }
-    h1 .heart { font-size: 12px; }
-    .card { padding: 10px 12px; border-radius: 16px; margin-bottom: 7px; }
+    h1 { font-size: 14px; margin: 4px 4px 8px; }
+    .card { padding: 10px 12px; border-radius: 14px; margin-bottom: 7px; }
     .row { gap: 8px; margin-bottom: 7px; }
     .label { flex: 0 0 50px; font-size: 12px; }
     .unit { font-size: 12px; width: 16px; }
-    input[type="number"] { padding: 7px 12px; font-size: 15px; border-radius: 11px; }
+    input[type="number"] { padding: 7px 12px; font-size: 15px; border-radius: 9px; }
     select.select {
-      padding: 7px 28px 7px 12px;
+      padding: 7px 26px 7px 12px;
       font-size: 15px;
-      border-radius: 11px;
+      border-radius: 9px;
       background-position: right 10px center;
     }
-    .chips { gap: 4px; margin: -4px 0 7px 0; }
-    .chips button { padding: 7px 0; font-size: 12px; border-radius: 10px; }
-    .seg { border-radius: 11px; }
+    .chips { gap: 4px; margin: -2px 0 7px 0; }
+    .chips button { padding: 7px 0; font-size: 12px; border-radius: 8px; }
+    .seg { border-radius: 9px; }
     .seg button { padding: 8px 0; font-size: 12px; }
     .result { padding: 10px 8px 8px; }
-    .rate { font-size: 44px; }
+    .rate { font-size: 42px; }
     .rate-unit { font-size: 12px; }
     .sub { font-size: 10px; margin-top: 4px; }
     .rhythm { gap: 10px; }
-    .dot-wrap { width: 50px; height: 50px; flex: 0 0 50px; }
-    button.btn { padding: 10px; font-size: 13px; min-height: 40px; border-radius: 12px; }
+    .dot-wrap { width: 48px; height: 48px; flex: 0 0 48px; }
+    button.btn { padding: 10px; font-size: 13px; min-height: 40px; border-radius: 10px; }
     .timer { margin: 4px 0 8px; }
     .timer .clock { font-size: 30px; }
     .ctrls { gap: 8px; }
@@ -349,9 +282,8 @@
 </style>
 </head>
 <body>
-<div class="pulse-bg" id="pulseBg"></div>
 <div class="app">
-  <h1>💧 点滴滴下計算 <span class="heart">♡</span></h1>
+  <h1>点滴滴下計算</h1>
 
   <div class="card">
     <div class="row">
@@ -412,7 +344,7 @@
     <div class="hint">入力した時間でカウントダウン・終了時に振動</div>
   </div>
 
-  <div class="footer">点滴滴下計算 · 計算は補助 <span class="heart">♡</span> 最終確認は指示書で</div>
+  <div class="footer">計算は補助です。最終確認は指示書で</div>
 </div>
 
 <script>
@@ -431,7 +363,6 @@
   const clockEl  = $('clock');
   const timerBtn = $('timerBtn');
   const resetBtn = $('resetBtn');
-  const pulseBg  = $('pulseBg');
 
   const STORE_KEY = 'dripcalc.v2';
   let factor = 20;
@@ -444,9 +375,15 @@
   let timerTotalMs = 0;
   let timerTick = null;
 
-  // populate dropdowns
+  // populate dropdowns (safe DOM creation, no innerHTML)
   const fillSelect = (el, values) => {
-    el.innerHTML = values.map(v => `<option value="${v}">${v}</option>`).join('');
+    el.replaceChildren();
+    for (const v of values) {
+      const o = document.createElement('option');
+      o.value = String(v);
+      o.textContent = String(v);
+      el.appendChild(o);
+    }
   };
   fillSelect(hoursEl, Array.from({length: 25}, (_, i) => i)); // 0..24
   fillSelect(minutesEl, [0, 5, 10, 15, 20, 30, 45]);
@@ -520,12 +457,8 @@
   // --- rhythm + vibrate (combined) ---
   const tick = () => {
     dot.classList.add('flash');
-    pulseBg.classList.add('on');
     const flashMs = Math.min(140, intervalMs * 0.45);
-    setTimeout(() => {
-      dot.classList.remove('flash');
-      pulseBg.classList.remove('on');
-    }, flashMs);
+    setTimeout(() => { dot.classList.remove('flash'); }, flashMs);
     if (navigator.vibrate) navigator.vibrate(28);
   };
   const startRhythm = () => {
